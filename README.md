@@ -18,6 +18,12 @@ The examples test the [Toolshop demo app](https://practicesoftwaretesting.com) l
    `npm test` runs both Playwright projects: `api` (no browser) and `ui` (Chromium; a visible browser locally, headless on CI).
 3. Set it up for your app with [Claude Code](https://claude.com/claude-code): open the folder in the Claude desktop app, or run `claude` in it, and type `/simpright-setup`. It asks about your app, the layers you test, the login, the parts you want and your GitHub repository, then runs `simpright init` and `simpright apply`, each after you've seen its changes. The skill is in `.claude/`, so there's nothing to install and no folder to trust.
 
+## Read next
+
+- [Build your framework](https://github.com/Zaytsman/SimpRightKit/blob/main/docs/build-your-framework.md): the path from here to tests of your own app that run on a schedule and publish a portal.
+- [The framework docs](docs/framework/README.md): how the core works, area by area; the [conventions](docs/framework/conventions.md) are the rules a new test follows.
+- [The SimpRight Kit](https://github.com/Zaytsman/SimpRightKit#documentation): a page per part (CI, the portal, the QA agents, ...), every key of `simpright.yml`, and [versions and upgrades](https://github.com/Zaytsman/SimpRightKit/blob/main/docs/versions.md).
+
 ## What you get
 
 - **The core**, 34 files listed under `core` in `simpright.yml`: the config and environments, `BaseClient` and `TokenService`, `BasePage`, `BaseComponent` and `BaseDialog`, the base fixtures (role, login, cleanup), assertion messages with masking, `fillSecret` (types a secret into a field without printing it in the report), the HTTP checks and send helpers, `globalSetup`, the page inspector, `playwright.config.ts`, the framework's conventions (`docs/framework/conventions.md`) and [its docs](docs/framework/README.md), one per area. A core file imports only other core files, the two seams and packages, and `npm run doctor` checks it.
