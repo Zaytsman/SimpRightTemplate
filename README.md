@@ -115,11 +115,13 @@ npm run inspect:ui -- / --logged-out   # the page inspector
 npm run report                    # open the last HTML report
 ```
 
-## Versions
+## Versions and upgrades
 
 The template is versioned with git tags, starting at `v0.1.0`; `template` in `simpright.yml` records the version your core files came from, and `npm run doctor` compares them with that version's (it reads them from GitHub). The template's own `verify` runs it with `--offline`, because the template is its own reference. SimpRight is built on it: its `doctor` fails when its core files differ from the template's.
 
-The scenario validator and its schemas, `doctor` and `apply` come from the kit's npm packages, which move together: one Dependabot group bumps them, and after a kit upgrade `npm run apply` brings the skills and workflows it writes up to date. The kit's other parts are off in the template, and `/simpright-setup` turns on the ones you want: CI that runs the tests on a schedule and publishes them to the portal on GitHub Pages (the run history, test cases and bugs), a wiki, and the QA agents that write contracts, scenarios and specs. [SimpRight](https://github.com/Zaytsman/SimpRight) shows all of them working.
+So you never edit a core file: a change the core needs comes in a new template version, and `npx simpright upgrade` moves your core files to it. They must be unchanged, so it replaces files and merges nothing; `--dry-run` shows the changes first.
+
+The scenario validator and its schemas, `doctor`, `apply` and `upgrade` come from the kit's npm packages, which move together: one Dependabot group bumps them, and after a kit upgrade `npm run apply` brings the skills and workflows it writes up to date. From 1.0.0 the kit and the template follow semantic versioning: the kit's [versions and upgrades](https://github.com/Zaytsman/SimpRightKit/blob/main/docs/versions.md) says what a release keeps stable and how to upgrade. The kit's other parts are off in the template, and `/simpright-setup` turns on the ones you want: CI that runs the tests on a schedule and publishes them to the portal on GitHub Pages (the run history, test cases and bugs), a wiki, and the QA agents that write contracts, scenarios and specs. [SimpRight](https://github.com/Zaytsman/SimpRight) shows all of them working.
 
 ## License
 
