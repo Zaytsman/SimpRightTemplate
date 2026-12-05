@@ -6,7 +6,7 @@ Everything that differs between environments or machines (URLs, timeouts, creden
 
 | Source | Committed | Holds |
 |---|---|---|
-| `src/envs/<NAME>.json` | yes | `baseUrl`, `apiBaseUrl`, `defaultTimeoutMs`, `extendedTimeoutMs`, and `testUsers`: a user per role, with `${VAR}` placeholders for the credentials |
+| `src/envs/<NAME>.json` | yes | `baseUrl`, `apiBaseUrl`, `defaultTimeoutMs`, `extendedTimeoutMs`, `testUsers` (a user per role, with `${VAR}` placeholders for the credentials) and, optionally, `uiAuthMode` ([below](#how-ui-tests-start-logged-in)) |
 | `.env` | **no** (git-ignored) | Only secrets, such as a test user's password (the template's examples need none) |
 | `.env.example` | yes | The same keys with empty values; kept in sync when a secret is added |
 | Environment variables | | On CI the secrets come from the repository's secrets as variables (the kit's CI part passes the ones `ci.secrets` names); CI writes no `.env` |
@@ -17,7 +17,7 @@ Everything that differs between environments or machines (URLs, timeouts, creden
 
 1. `dotenv` loads `.env` (quietly; a missing file is fine on CI).
 2. The selected JSON is read, and `resolvePlaceholders` ([`src/utils/envUtils.ts`](../../src/utils/envUtils.ts)) replaces every `${VAR}` with `process.env.VAR`. It collects **all** missing variables and throws once, so a new machine sees every gap in one message.
-3. Every field is validated: URLs must be `http(s)` (a trailing `/` is dropped), timeouts must be positive numbers, and each configured user needs a username and a password, under one of the roles in `src/config/roles.ts`. An unknown `TEST_ENV`, `UI_AUTH_MODE` or `HEADLESS` value fails with the list of allowed values.
+3. Every field is validated: URLs must be `http(s)` (a trailing `/` is dropped), timeouts must be positive numbers, and each configured user needs a username and a password, under one of the roles in `src/config/roles.ts`. An unknown `TEST_ENV`, `UI_AUTH_MODE`, `uiAuthMode` or `HEADLESS` value fails with the list of allowed values.
 4. The result is `Object.freeze`d and exported as `env`. Resolved config holds passwords, so it stays in memory and is never written to disk.
 
 ## `EnvConfig`
@@ -26,7 +26,7 @@ Everything that differs between environments or machines (URLs, timeouts, creden
 |---|---|---|
 | `name` | `TEST_ENV` | Logged at start: `Running against TEST: https://...` |
 | `isCI` | `CI` (set by GitHub Actions) | Retries, workers, reporters, the headless default |
-| `uiAuthMode` | `UI_AUTH_MODE` (`api` by default, or `storageState`) | How UI tests start logged in (below) |
+| `uiAuthMode` | `UI_AUTH_MODE`, else the JSON's `uiAuthMode`, else `api` (or `storageState`) | How UI tests start logged in (below) |
 | `headless` | `HEADLESS` (`true`/`false`); default: headless on CI, headed locally | The `ui` project's browser |
 | `baseUrl`, `apiBaseUrl` | the JSON | The UI and API projects' `baseURL`; clients build URLs from `apiBaseUrl` |
 | `defaultTimeoutMs` | the JSON (10 s in the template) | Action and `expect` timeouts |
@@ -69,7 +69,7 @@ What the framework's core needs from the app under test is in [`src/config/proje
 | `testIdAttribute` | The attribute `getByTestId` looks up | `data-test` (the Toolshop's) | `data-test` |
 | `login` | The API login: a user's bearer token and its lifetime, for `TokenService` | Throws "No login is set up" | `POST /users/login`, its `access_token` and `expires_in` |
 | `browserState` | The browser storage state of a page logged in with a token | Throws "No login is set up" | The JWT in `localStorage['auth-token']` for the app's origin |
-| `uiLogin` (optional) | The login through the app's own page, for `UI_AUTH_MODE=storageState` | none | Its `LoginPage`; a wrong password fails with the site's message |
+| `uiLogin` (optional) | The login through the app's own page, for the `storageState` mode | none | Its `LoginPage`; a wrong password fails with the site's message |
 | `beforeRun`, `afterRun` (optional) | Around the run, in `globalSetup` | none | On CI a wait for the site's hourly re-seed, then a customer registered for the run |
 
 `simpright init` (the [`simpright`](https://github.com/Zaytsman/SimpRightKit/tree/main/packages/simpright) package) writes two login presets: `none`, and `bearer`, an API login that returns a bearer token (its path, body fields, token field and lifetime, and the localStorage key the browser keeps it under). `/simpright-setup` writes any other login with you: a token in a cookie, a login page only, a login of the app's own.
@@ -95,6 +95,8 @@ SimpRight's [`runUser.ts`](https://github.com/Zaytsman/SimpRight/blob/main/src/a
 | `api` (default) | `tokenService.getAccessToken(role)` logs in through the API (`project.login`), and `project.browserState` turns the token into the browser's storage state. No UI login, nothing on disk. |
 | `storageState` | `globalSetup` logs every role in through the app's login page (`project.uiLogin`) and saves `.auth/<role>.json` (git-ignored; it holds a live token). Locally, a saved state is reused while its token has more than 2 minutes left; on CI it's always new. The state of a user created for the run is always new. |
 | `none` | No login: the test starts logged out (`test.use({ authMode: 'none' })`, the `guest` role in scenarios). The template's examples all run this way. |
+
+The mode is `env.uiAuthMode`: `UI_AUTH_MODE` when it's set, else `uiAuthMode` in the env file, else `api`. An app that logs in only through its login page, with no API token to put in a page, sets `"uiAuthMode": "storageState"` in its env files, so every run, local or on CI, logs in through the page with no variable to set; `UI_AUTH_MODE` still overrides it for one run.
 
 `TOKEN_EXPIRY_MARGIN_MS` (2 minutes) is the one margin for both logins: `TokenService` refreshes a token that long before it expires, and a saved state is reused only with that much left.
 

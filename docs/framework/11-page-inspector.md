@@ -35,7 +35,7 @@ The output is masked like the reports ([10](10-reporting-and-secrets.md#masking)
 
 - `inspect-ui.mts` checks the arguments and runs Playwright's `inspect` project, which exists only while it sets `SIMPRIGHT_INSPECT` ([2](02-configuration.md#projects)), so `npm test` never runs it. It uses the `line` reporter, so an inspection writes no HTML or coverage report, and it sets `DISABLE_API_COVERAGE`.
 - Like any run, `globalSetup` runs the project's `beforeRun` first and its `afterRun` at the end, except for `--logged-out`, which needs no user.
-- The page opens as the role logs in for any UI test ([2](02-configuration.md#how-ui-tests-start-logged-in)): a role needs a login (`project.login` and `browserState`, or `uiLogin` with `UI_AUTH_MODE=storageState`). The template's examples have none, so they inspect with `--logged-out`.
+- The page opens as the role logs in for any UI test ([2](02-configuration.md#how-ui-tests-start-logged-in)): a role needs a login (`project.login` and `browserState`, or `uiLogin` in the `storageState` mode). The template's examples have none, so they inspect with `--logged-out`.
 - Before it reads the page, it waits until the page stops loading and rendering: the network goes idle, then the page's text and element count stay the same for a second (it gives up waiting after about 10 seconds). A tool may poll; tests never do.
 
 ## What it never does

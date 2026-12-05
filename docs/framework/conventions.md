@@ -5,9 +5,9 @@ The framework's rules: they hold for any project built on it, whatever app it te
 ## Playwright setup (playwright.config.ts)
 
 Details: `docs/framework/02-configuration.md`.
-- **UI login** (`authMode`, default `UI_AUTH_MODE` = `env.uiAuthMode`; per file `test.use({ authMode })`):
+- **UI login** (`authMode`, default `env.uiAuthMode`: `UI_AUTH_MODE`, else `uiAuthMode` in the env file, else `api`; per file `test.use({ authMode })`):
   - `api` (default): the `storageState` fixture injects a `tokenService` token for the test's role (`project.browserState`); nothing on disk.
-  - `storageState`: `globalSetup` logs every role in and saves `.auth/<role>.json` (git-ignored, a live token). Locally a saved state is reused while its token has more than 2 minutes left; on CI it's always new, and a run user's always is. A role that fails to log in fails the run. `test.use({ authMode: 'storageState' })` works only when the run uses `UI_AUTH_MODE=storageState` (otherwise "No valid saved login").
+  - `storageState`: `globalSetup` logs every role in and saves `.auth/<role>.json` (git-ignored, a live token). Locally a saved state is reused while its token has more than 2 minutes left; on CI it's always new, and a run user's always is. A role that fails to log in fails the run. `test.use({ authMode: 'storageState' })` works only in a `storageState` run (otherwise "No valid saved login"); an app that logs in only through its page sets `"uiAuthMode": "storageState"` in its env files.
   - `none` (test option only): starts logged out. The `api` project sets it because every test resolves the `storageState` fixture (tracing reads the context options): without it each API test would log the default user in, and one locked login would fail the suite. API tests log in only through the fixtures that need a token (e.g. `accessToken`, `productsClientWithToken`, `adminProductsService`).
 - Projects: `api` (`tests/api`, no browser); `ui` (`tests/ui`, Desktop Chrome, headed locally, headless on CI, `HEADLESS` overrides); `inspect` (the page inspector, only while `SIMPRIGHT_INSPECT` is set).
 - **Page inspector:** `npm run inspect:ui -- <path> [--role <role> | --logged-out] [--then click:<data-test> | check:<label> | select:<data-test>=<label>]`, output masked in `test-results/inspect/`. Read-only: never types or submits. Details: `docs/framework/11-page-inspector.md`.
