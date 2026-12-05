@@ -20,7 +20,7 @@ The examples test the [Toolshop demo app](https://practicesoftwaretesting.com) l
 
 ## What you get
 
-- **The core**, 23 files listed under `core` in `simpright.yml`: the config and environments, `BaseClient` and `TokenService`, `BasePage`, `BaseComponent` and `BaseDialog`, the base fixtures (role, login, cleanup), assertion messages with masking, `fillSecret` (types a secret into a field without printing it in the report), the HTTP checks and send helpers, `globalSetup`, the page inspector, `playwright.config.ts` and the framework's conventions (`docs/framework/conventions.md`). A core file imports only other core files, the two seams and packages, and `npm run doctor` checks it.
+- **The core**, 34 files listed under `core` in `simpright.yml`: the config and environments, `BaseClient` and `TokenService`, `BasePage`, `BaseComponent` and `BaseDialog`, the base fixtures (role, login, cleanup), assertion messages with masking, `fillSecret` (types a secret into a field without printing it in the report), the HTTP checks and send helpers, `globalSetup`, the page inspector, `playwright.config.ts`, the framework's conventions (`docs/framework/conventions.md`) and [its docs](docs/framework/README.md), one per area. A core file imports only other core files, the two seams and packages, and `npm run doctor` checks it.
 - **Two seams for your app:** `src/config/project.ts` (the test-id attribute, the login, what runs before and after a run) and `src/config/roles.ts`.
 - **Examples:** an API spec (`GET /products/search`, 5 tests) and a UI spec (product search, 5 tests), each with its scenario file, plus the client, service, page object, component and precondition fixture they use.
 - **Scenarios and bugs:** YAML files in the formats of [`@simpright/scenarios`](https://github.com/Zaytsman/SimpRightKit/tree/main/packages/scenarios), one of the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit)'s npm packages: `npm run validate:scenarios` checks the scenario and bug files, the IDs, and that every spec matches its scenarios; `npm run check:step-titles` checks the step titles of a run.
@@ -61,13 +61,13 @@ test('UI-001: Search by name shows only matching products', { tag: '@smoke' }, a
 
 ## Point it at your app
 
-`/simpright-setup` does this with you. By hand:
+`/simpright-setup` does this with you. By hand (the [framework docs](docs/framework/README.md) explain each part):
 
-1. **URLs and timeouts:** `src/envs/TEST.json`; more environments as `src/envs/<NAME>.json`, picked with `TEST_ENV`. Secrets go in `.env` (copy `.env.example`) and reach the env file as `${VAR}` placeholders.
-2. **Test ids and login:** `src/config/project.ts`. Set your app's test-id attribute, and `login` and `browserState` once tests log in. [SimpRight's project file](https://github.com/Zaytsman/SimpRight/blob/main/src/config/project.ts) is a full example: an API login, a UI login and a user created for each run.
+1. **URLs and timeouts:** `src/envs/TEST.json`; more environments as `src/envs/<NAME>.json`, picked with `TEST_ENV`. Secrets go in `.env` (copy `.env.example`) and reach the env file as `${VAR}` placeholders ([2. Configuration](docs/framework/02-configuration.md)).
+2. **Test ids and login:** `src/config/project.ts`. Set your app's test-id attribute, and `login` and `browserState` once tests log in ([the project file](docs/framework/02-configuration.md#the-project-file)). [SimpRight's project file](https://github.com/Zaytsman/SimpRight/blob/main/src/config/project.ts) is a full example: an API login, a UI login and a user created for each run.
 3. **Roles and users:** `src/config/roles.ts`, `roles` in `simpright.yml`, and `testUsers` in the env file.
-4. **Your app's code:** what every page has goes in `src/ui/pages/AppPage.ts`; pages, components, clients, services and DTOs go next to the examples, registered as fixtures.
-5. **Your tests:** replace the examples with your own scenarios and specs, and list your areas in `simpright.yml` (`ids.areas`).
+4. **Your app's code:** what every page has goes in `src/ui/pages/AppPage.ts`; pages, components, clients, services and DTOs go next to the examples, registered as fixtures ([3. Fixtures](docs/framework/03-fixtures.md), [4. API layer](docs/framework/04-api-layer.md), [6. UI layer](docs/framework/06-ui-layer.md)).
+5. **Your tests:** replace the examples with your own scenarios and specs, and list your areas in `simpright.yml` (`ids.areas`) ([5. API specs](docs/framework/05-api-specs.md), [7. UI specs](docs/framework/07-ui-specs.md), [9. Scenarios and bugs](docs/framework/09-scenarios-and-bugs.md)).
 6. **`CLAUDE.md`:** replace its project sections with your app's facts.
 
 ## Layout
@@ -86,7 +86,7 @@ tests/             api/<area>/*.spec.ts, ui/<area>/*.spec.ts
 test-scenarios/    api/<area>/*.yml, ui/<area>/*.yml
 bugs/              <ID>.yml (README.md shows the format)
 scripts/           the page inspector
-docs/framework/    conventions.md (the rules) and an index of the longer docs
+docs/framework/    conventions.md (the rules) and the framework's docs, 01–11 (README.md is their index)
 .claude/           the kit's Claude Code skills (and its agents, with the agents part), written by npm run apply
 .simpright/        state.json: what npm run apply wrote
 simpright.yml      the project config the kit's commands and the agents read (tests never do)
