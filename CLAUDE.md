@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Size rule:** keep this file and `docs/framework/conventions.md` each under 200 lines and 30 KB, no line over 500 characters. A rule that holds for any project built on the framework is in `conventions.md`, a core file kept as the template ships it; a rule about this project (its app, its other folders, its CI and branches) goes here.
 
+The framework's docs next to it (`docs/framework/01`–`11`, which its "Details:" lines name) are core files too: read them for how an area works, and never edit them in a project.
+
 The framework's conventions, which the sections below add to:
 @docs/framework/conventions.md
 
