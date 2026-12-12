@@ -125,7 +125,7 @@ agents:
 # The framework's optional parts and whether this project uses them. /simpright-setup turns them on or off, and
 # npm run apply writes what each one needs.
 parts:
-  scenarios: true                           # test-scenarios/ and bugs/, checked by validate:scenarios
+  scenarios: true                           # the scenario and bug files (paths.scenarios, paths.bugs), checked by validate:scenarios
   inspector: true                           # commands.inspectUi
   ci: false                                 # the kit's CI: workflows from ci and runs, by npm run apply (off: .github/ is hand-written)
   agents: false                             # the QA agents in .claude/, by npm run apply (needs the scenarios)
