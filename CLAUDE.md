@@ -29,11 +29,14 @@ npm run validate:scenarios        # scenario and bug files, IDs and specs; print
 npm run check:step-titles         # step titles vs scenario steps, from a JSON report (default test-results/results.json)
 npm run doctor                    # simpright.yml and its parts, the core's imports, apply's files, the core vs SimpRightTemplate (reads GitHub)
 npm run apply -- --dry-run        # what the parts in simpright.yml need; without --dry-run, written
+npx simpright upgrade --dry-run   # what a newer template version changes in the core; without --dry-run, written
 npm run inspect:ui -- / --logged-out   # page inspector: data-test elements + accessibility tree
 npm run report                    # open the last HTML report
 ```
 
-`validate:scenarios`, `check:step-titles`, `doctor` and `apply` come from the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit)'s npm packages (`@simpright/scenarios`, `simpright`; devDependencies pinned to one version and bumped together), and so do the scenario and bug schemas (`paths.scenarioSchema`, `paths.bugSchema`). `apply` also writes the kit's Claude Code skills into `.claude/` (`/simpright-setup`, `/simpright-doctor`; the QA agents with `parts.agents`) and records them in `.simpright/state.json`: never edit them by hand.
+`validate:scenarios`, `check:step-titles`, `doctor`, `apply` and `upgrade` come from the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit)'s npm packages (`@simpright/scenarios`, `simpright`; devDependencies pinned to one version and bumped together), and so do the scenario and bug schemas (`paths.scenarioSchema`, `paths.bugSchema`).
+
+`apply` also writes the kit's Claude Code skills into `.claude/` (`/simpright-setup`, `/simpright-doctor`; the QA agents with `parts.agents`) and records them in `.simpright/state.json`: never edit them by hand.
 
 ## The app under test
 
