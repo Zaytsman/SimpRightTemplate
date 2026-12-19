@@ -5,7 +5,7 @@
 # It holds facts and pointers, not conventions: those stay in the files listed under project.conventions, and the
 # exemplars show the style to copy.
 
-template: v1.0.0                            # the SimpRightTemplate version the core files (core.files) came from; npm run doctor compares them
+template: v1.1.0                            # the SimpRightTemplate version the core files (core.files) came from; npm run doctor compares them
 
 project:
   language: typescript
@@ -129,7 +129,7 @@ parts:
   inspector: true                           # commands.inspectUi
   ci: false                                 # the kit's CI: workflows from ci and runs, by npm run apply (off: .github/ is hand-written)
   agents: false                             # the QA agents in .claude/, by npm run apply (needs the scenarios)
-  portal: false                             # the Automation Portal on GitHub Pages: { testCases, bugs } for its pages (needs ci)
+  portal: false                             # the Automation Portal on GitHub Pages: { testCases, bugs } for its pages, and submitScenario: false for no Submit Scenario (needs ci)
   wiki: false                               # the pages in paths.wiki, published to the repository's GitHub wiki (needs ci)
 
 # The framework's core: the files a project gets from the template and keeps generic. A core code file imports only
