@@ -49,7 +49,8 @@ jobs:
         run: npm run install:browsers
 
       - name: Run tests
-        run: npx playwright test
+        # A project without tests yet passes.
+        run: npx playwright test --pass-with-no-tests
 
       # Warns (an annotation per test) when a test's step titles aren't its scenario's steps verbatim. It runs after
       # failed tests too, and never fails the job.
