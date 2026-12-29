@@ -1,20 +1,20 @@
 {
-  "kit": "1.4.0",
+  "kit": "1.4.1",
   "files": {
-    ".claude/simpright/github.md": "sha256-5aa1efa0da1b8a3974a91af847d9baa38251da7b4d980773c363751d565da54a",
-    ".claude/simpright/how-to-ask.md": "sha256-35e0ecd97476917bccdbb26bce8fc4887d1c67f4ad6420c5f1185f34e655d990",
+    ".claude/simpright/github.md": "sha256-ad5eb56941f3a73c684b46ef2ecdd4c18d3a3057f157ba82f97b9cd4bbca4b31",
+    ".claude/simpright/how-to-ask.md": "sha256-576561e62cc31f1d012af9cc068518d2566f742d016c6d30ab867b2eaa215b80",
     ".claude/simpright/README.md": "sha256-bbeff92b9c8052d45b0e34fc1785b7bf3532eb0889cbf5b05f7af4f070c8b826",
-    ".claude/skills/simpright-doctor/SKILL.md": "sha256-95b85c35a134f80636af497dc654732c2b143dd5d76bddb94c652342e2bdffb9",
-    ".claude/skills/simpright-setup/references/interview.md": "sha256-645d1ef35cbfd3f0e3e7afa7e2df5524296c55ec183cf015e2666ecf1873cee1",
+    ".claude/skills/simpright-doctor/SKILL.md": "sha256-01735256a1c45584c9f81c02ef05fac150c3421e9a7a6956f8155c8283b3bc01",
+    ".claude/skills/simpright-setup/references/interview.md": "sha256-9192ee19034e5afbc591e715b3e962499cd379159573ebb64f4cd72b571d520b",
     ".claude/skills/simpright-setup/references/login.md": "sha256-a2f6143d6836e8939b21e00b6ce523f383307baf55648b90b0f9201bf2d44a14",
-    ".claude/skills/simpright-setup/references/parts.md": "sha256-ad9c583acc56da0e7fd8c135f436dd167212bd9e0f7e9867c91cf201c8aa80fb",
-    ".claude/skills/simpright-setup/references/project-docs.md": "sha256-d58c615ae91298c333c713998df22213bc36a785026591fe21c8edd3c202a9f8",
-    ".claude/skills/simpright-setup/SKILL.md": "sha256-71b995d914cd4c209e7f4b90509ee47c8ef9bc3673ee5c0d79a3da4e5cb5582a"
+    ".claude/skills/simpright-setup/references/parts.md": "sha256-81bbf3190acc8c893595bf00993ed5ec2a21c3a8b0330ee7768a1320a6d65583",
+    ".claude/skills/simpright-setup/references/project-docs.md": "sha256-1eba5ba0a654a434a30ab9291ddf91445820ddb5ff7c954c07e5164ca7d7c320",
+    ".claude/skills/simpright-setup/SKILL.md": "sha256-c8d237b613c3ec44a3c92eb4b119ab14cd407f39de3047485dc62165f64833d1"
   },
   "packageJson": {
     "devDependencies": {
-      "@simpright/scenarios": "1.4.0",
-      "simpright": "1.4.0"
+      "@simpright/scenarios": "1.4.1",
+      "simpright": "1.4.1"
     },
     "scripts": {
       "apply": "simpright apply",

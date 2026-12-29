@@ -16,7 +16,7 @@ The examples test the [Toolshop demo app](https://practicesoftwaretesting.com) l
    ```
 
    `npm test` runs both Playwright projects: `api` (no browser) and `ui` (Chromium; a visible browser locally, headless on CI).
-3. Set it up for your app with [Claude Code](https://claude.com/claude-code): open the folder in the Claude desktop app, or run `claude` in it, and type `/simpright-setup`. It asks about your app, the layers you test, the login, the parts you want and your GitHub repository, then runs `simpright init` and `simpright apply`, each after you've seen its changes. The skill is in `.claude/`, so there's nothing to install and no folder to trust.
+3. Set it up for your app with [Claude Code](https://claude.com/claude-code): open the folder in the Claude desktop app, or run `claude` in it, and type `/simpright-setup`. It asks a few short questions: your app's URLs, where the tests run (on GitHub or only on your computer) and how your app logs users in. After your OK to its summary, it sets the project up, runs the checks, and writes your README. It asks again before the commit and before anything changes on GitHub. The skill is in `.claude/`, so there's nothing to install and no folder to trust.
 
 ## Read next
 
