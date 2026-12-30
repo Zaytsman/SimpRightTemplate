@@ -35,7 +35,15 @@ Ask the steps in order, and never two questions in one call when one's answer de
 
 ## 3. The summary
 
-One plain message that ends your turn, with all of this in it:
+**First the test-id attribute,** with the UI layer and an own app whose source code you don't have. From the project's root:
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/test-ids.mjs" <App URL>
+```
+
+It opens the start page once, logged out, changes nothing, and prints the test-id attributes it finds, the most used first: take the first. When there are none, or it says "Not checked" (no Chromium yet, or the page doesn't open), take `data-testid`, Playwright's own default, and install nothing for it: the page inspector says later when a page uses another one. In the summary's defaults, say where the attribute comes from: "`data-qa`, found on the start page", "`data-testid`, Playwright's default: the start page has no test ids", or "`data-testid`, Playwright's default: the start page couldn't be checked".
+
+Then one plain message that ends your turn, with all of this in it:
 1. Two short tables: what the user chose (with one layer, its row offers the other: "UI only. For API tests too, send the API's URL."), and the defaults they weren't asked about (the interview's list, only those that apply: the folders, the branch, the runs with their local times, the healthy limit, ...). With "On GitHub", also the repository to create (`<owner>/<name>`, public or private).
 2. The answers file it makes: YAML in the format of `node_modules/simpright/init-answers.schema.json`, with a key only where the answer differs from the template.
 3. What happens after the OK, all of it on this computer: `init` sets the project's files up from these answers (say what becomes of the examples, that the template's `SECURITY.md` goes because it sends security reports to the template's repository, and with "On GitHub" that the template's own CI files make way for the project's), `apply` writes the files of the parts that are on, `npm install`, the checks and a first run, and a new `README.md` and `CLAUDE.md`. Then you ask before the commit, and before anything on GitHub. The template's files stay in the first commit.
@@ -95,6 +103,6 @@ Read `${CLAUDE_SKILL_DIR}/references/parts.md`.
 End with three short lists:
 - **Done:** what changed (init's and apply's counts, the login, the docs), the checks and the first run, the commit, the GitHub settings made.
 - **Left for you:** the GitHub settings not done (with their click paths), `.env` on each machine that runs the tests, and `LICENSE`: it's the template's (MIT, with the template author's name), so put your name in it or choose your own license. With a `No tests:` note from `npx simpright doctor`: the runs it names test nothing until a test is automated (and tagged, for a run with a grep); they pass with a warning until then. When the user left the secrets for later: every run on GitHub fails until they're set, a scheduled one each time, tests or no tests; give the `gh secret set <NAME>` commands.
-- **Next:** the commands for the parts that are on: `npm test`, `npm run inspect:ui -- <path>` while writing page objects, and with the agents part `/simpright-qa-analyze-requirements <story>`, `/simpright-qa-write-ui-scenarios-from-steps <steps>` and `/simpright-qa-write-api-contracts <source>` (a new session loads them); `/simpright-setup` again to change a part, `/simpright-doctor` to check the project. After an "example" setup, the first item is the user's own app: `/simpright-setup` in this same folder replaces the demo shop with it; no new folder, no new project.
+- **Next:** the commands for the parts that are on: `npm test`, `npm run inspect:ui -- <path>` while writing page objects, and with the agents part `/analyze-requirements <story>`, `/write-ui-scenarios-from-steps <steps>` and `/write-api-contracts <source>` (a new session loads them); `/simpright-setup` again to change a part, `/simpright-doctor` to check the project. After an "example" setup, the first item is the user's own app: `/simpright-setup` in this same folder replaces the demo shop with it; no new folder, no new project.
 
 Never commit, push or change a GitHub setting without the user's OK: the commit's question and the GitHub list are where they give it.

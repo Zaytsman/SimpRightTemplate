@@ -57,7 +57,7 @@ The lifecycle:
 
 1. A scenario that hits a bug gets `knownIssue` (one sentence naming the wrong behaviour) and `bug: BUG-001`; several scenarios with the same cause share one bug.
 2. Its test gets the known-issue line (`test.fail(true, 'Known issue BUG-001: <the same sentence>')`) right before its first `test.step`, after setup. The test passes while the bug is there, and **fails when the bug is fixed**, which is the signal to check it again.
-3. When the bug is fixed: `status: fixed` with `resolved`, and the `knownIssue`, `bug` and known-issue line are removed from every scenario and test. With the QA agents, `/simpright-qa-report-bug recheck` does this.
+3. When the bug is fixed: `status: fixed` with `resolved`, and the `knownIssue`, `bug` and known-issue line are removed from every scenario and test. With the QA agents, `/report-bug recheck` does this.
 
 Bug files may be published (the portal's Bugs page), so they never hold secret values.
 
@@ -99,8 +99,8 @@ It prints a line per check; in the template, offline:
 
 ```
 Config OK: simpright.yml matches its schema, and every path it names exists.
-Kit OK: simpright, @simpright/scenarios at 1.4.2.
-Generated OK: 9 file(s) as simpright apply writes them (.simpright/state.json).
+Kit OK: simpright, @simpright/scenarios at 1.5.0.
+Generated OK: 10 file(s) as simpright apply writes them (.simpright/state.json).
 Package OK: package.json has the kit's packages and scripts as simpright apply writes them.
 Core OK: 34 file(s), the code importing only each other, 2 seam(s) and packages.
 Template: not checked (--offline).
