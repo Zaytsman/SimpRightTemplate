@@ -45,7 +45,7 @@ jobs:
         run: npm run validate:scenarios
 
       # simpright.yml and its paths, the workflows' Node version and what the core files import. --offline leaves out
-      # the check of the core files against SimpRightTemplate: this repository is the template, its own reference. In a
-      # project made from it, drop --offline to compare the core with the template version simpright.yml records.
+      # the check of the core files against SimpRightTemplate, which the template itself has no use for. A project made
+      # from it can drop --offline to compare its core with the template version simpright.yml records.
       - name: Check the project's setup
         run: npm run doctor -- --offline

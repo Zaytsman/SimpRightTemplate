@@ -5,7 +5,7 @@
 # It holds facts and pointers, not conventions: those stay in the files listed under project.conventions, and the
 # exemplars show the style to copy.
 
-template: v1.4.1                            # the SimpRightTemplate version the core files (core.files) came from; npm run doctor compares them
+template: v1.4.2                            # the SimpRightTemplate version the core files (core.files) came from; npm run doctor compares them
 
 project:
   language: typescript
@@ -30,9 +30,9 @@ commands:
   runSpec: HEADLESS=true npx playwright test {spec}
   runScenario: HEADLESS=true npx playwright test -g "{id}:"
   repeatSpec: HEADLESS=true npx playwright test {spec} --repeat-each=3   # flakiness check after a spec passes
-  # Page inspector (read-only): data-test elements + accessibility tree of {path} (relative to baseUrl).
-  # Options: --role <role> | --logged-out; --then <step>, repeatable: click:<data-test> (tabs, menus, links),
-  # "check:<label>" (a filter checkbox), "select:<data-test>=<option label>" (a sort order). Steps change no data.
+  # Page inspector (read-only): test-id elements + accessibility tree of {path} (relative to baseUrl).
+  # Options: --role <role> | --logged-out; --then <step>, repeatable: click:<test id> (tabs, menus, links),
+  # "check:<label>" (a filter checkbox), "select:<test id>=<option label>" (a sort order). Steps change no data.
   inspectUi: npm run inspect:ui -- {path}
   # CI runs (GitHub Actions, needs gh logged in): the run's workflow, branch, commit and time, and the logs of its failed steps.
   ciRunInfo: gh run view {run} --json workflowName,headBranch,headSha,createdAt,conclusion,jobs
@@ -106,7 +106,7 @@ agents:
     rules:
       - Specs import from @fixtures and get pages, components, flows and API services from fixtures; they never construct them, call page.goto or use selectors.
       - Page object locators are private readonly fields named with the element kind (searchCaptionText); a test reaches one only through a noun getter (get searchCaption()), added when a test asserts on it. Dynamic locators are methods with parameters (card(name)).
-      - Locator priority is getByTestId (data-test), then getByRole, getByLabel or getByText, then CSS; never XPath. Take data-test ids and labels from commands.inspectUi, never guess them.
+      - Locator priority is getByTestId (testIdAttribute in src/config/project.ts), then getByRole, getByLabel or getByText, then CSS; never XPath. Take test ids and labels from commands.inspectUi, never guess them.
       - No assertions in page objects. An action waits for the app's own signal (a marker, a toast, the next page's element, or its request through waitForApiResponse), never a fixed sleep.
       - Every new page object, dialog and flow, and every component used outside a page, is registered as a fixture in agents.ui.exemplars.fixtures; a component a page holds is reached through that page's field (homePage.productGrid).
       - A scenario's preconditions are set up before the first step, never in a test.step; a precondition fixture (open<Page>Test, no test.step inside) when tests share one, imported as test so the validator finds the titles; otherwise setup code with a // Precondition comment.
