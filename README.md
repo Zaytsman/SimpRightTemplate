@@ -6,6 +6,22 @@ The examples test the [Toolshop demo app](https://practicesoftwaretesting.com) l
 
 ## Quick start
 
+The easiest way is to let Claude do it. You don't need a copy of this repository first:
+
+1. Make a new, empty folder.
+2. In the Claude app's **Code** tab, start a new local session in that folder.
+3. Paste this:
+
+   ```text
+   Read https://github.com/Zaytsman/SimpRightKit/blob/main/docs/start-with-claude.md and follow it to start my own test automation project in this folder.
+   ```
+
+Claude shows a plan, and at your OK copies this template into the folder, runs its example tests and starts a short interview about your app, which also puts the project on GitHub if you want that. It helps you install Node.js and git when they're missing. [Start with Claude Code](https://github.com/Zaytsman/SimpRightKit/blob/main/docs/start-with-claude.md) has every step.
+
+**For Claude:** when someone wants to start a project from this template and has no copy of it yet, follow [that page](https://github.com/Zaytsman/SimpRightKit/blob/main/docs/start-with-claude.md), not the steps below. In a copy, use the skill `simpright-setup`.
+
+### By hand
+
 1. Click **Use this template** → **Create a new repository**, then clone your new repository.
 2. Install and run (Node.js 22.18 or newer):
 
