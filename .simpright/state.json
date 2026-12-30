@@ -1,20 +1,21 @@
 {
-  "kit": "1.4.2",
+  "kit": "1.5.0",
   "files": {
     ".claude/simpright/github.md": "sha256-ad5eb56941f3a73c684b46ef2ecdd4c18d3a3057f157ba82f97b9cd4bbca4b31",
     ".claude/simpright/how-to-ask.md": "sha256-576561e62cc31f1d012af9cc068518d2566f742d016c6d30ab867b2eaa215b80",
-    ".claude/simpright/README.md": "sha256-bbeff92b9c8052d45b0e34fc1785b7bf3532eb0889cbf5b05f7af4f070c8b826",
+    ".claude/simpright/README.md": "sha256-f1ba133705475261de9413f6e27d2ae9c7575a6beba76a71d220fabd6edf5a43",
     ".claude/skills/simpright-doctor/SKILL.md": "sha256-01735256a1c45584c9f81c02ef05fac150c3421e9a7a6956f8155c8283b3bc01",
-    ".claude/skills/simpright-setup/references/interview.md": "sha256-9a1c02e2304ff9c0617e5a9de10c861efc4afaa4fcb9406b337ef0ef55f8aa4f",
+    ".claude/skills/simpright-setup/references/interview.md": "sha256-f07813ba40f61cd1877daf94601b81875efeb8c05a539f98fc4ff4fe99c03855",
     ".claude/skills/simpright-setup/references/login.md": "sha256-a2f6143d6836e8939b21e00b6ce523f383307baf55648b90b0f9201bf2d44a14",
-    ".claude/skills/simpright-setup/references/parts.md": "sha256-81bbf3190acc8c893595bf00993ed5ec2a21c3a8b0330ee7768a1320a6d65583",
-    ".claude/skills/simpright-setup/references/project-docs.md": "sha256-1eba5ba0a654a434a30ab9291ddf91445820ddb5ff7c954c07e5164ca7d7c320",
-    ".claude/skills/simpright-setup/SKILL.md": "sha256-f59199e248df88948678a2da1751f869e4e8265b0fa5fbba909b2b332a3b0816"
+    ".claude/skills/simpright-setup/references/parts.md": "sha256-d16e3df07f0219fa152214db4c2444217ebea3b0c2cf66dfd55e875762d163a0",
+    ".claude/skills/simpright-setup/references/project-docs.md": "sha256-1b817d6ca2481e1cb70176e67f1878d52becbb5bc500dd8fbbe34ad10ac2b0c4",
+    ".claude/skills/simpright-setup/scripts/test-ids.mjs": "sha256-d01f7b2f31cca097c9ea9b349839957bc1ac6695a61e8e6e2fe95c9b0575771b",
+    ".claude/skills/simpright-setup/SKILL.md": "sha256-2850f4a99c8bdc4ff1991e835a09620a443c62c1d0b614f1ef904b4cee0106f9"
   },
   "packageJson": {
     "devDependencies": {
-      "@simpright/scenarios": "1.4.2",
-      "simpright": "1.4.2"
+      "@simpright/scenarios": "1.5.0",
+      "simpright": "1.5.0"
     },
     "scripts": {
       "apply": "simpright apply",
