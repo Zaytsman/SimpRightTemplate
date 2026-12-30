@@ -30,7 +30,7 @@ npm run check:step-titles         # step titles vs scenario steps, from a JSON r
 npm run doctor                    # simpright.yml and its parts, the core's imports, apply's files, the core vs SimpRightTemplate (reads GitHub)
 npm run apply -- --dry-run        # what the parts in simpright.yml need; without --dry-run, written
 npx simpright upgrade --dry-run   # what a newer template version changes in the core; without --dry-run, written
-npm run inspect:ui -- / --logged-out   # page inspector: data-test elements + accessibility tree
+npm run inspect:ui -- / --logged-out   # page inspector: test-id elements + accessibility tree
 npm run report                    # open the last HTML report
 ```
 
@@ -47,5 +47,5 @@ npm run report                    # open the last HTML report
 
 ## CI
 
-- `pr-checks.yml` (`verify`): typecheck, scenario validation and `doctor --offline` on pull requests and pushes to `main` (offline: the template is its own reference; a project made from it can drop `--offline`). `tests.yml`: both projects, headless, on the same events and by hand; the HTML report is kept as an artifact.
+- `pr-checks.yml` (`verify`): typecheck, scenario validation and `doctor --offline` on pull requests and pushes to `main` (`--offline` leaves out the comparison of the core files with SimpRightTemplate, which reads GitHub). `tests.yml`: both projects, headless, on the same events and by hand; the HTML report is kept as an artifact.
 - Every action is pinned to a full commit SHA with its version in a comment; every checkout sets `persist-credentials: false`; `npm ci` runs with `--ignore-scripts`. Secrets reach a step by name in its `env:`, never through `secrets: inherit`.
